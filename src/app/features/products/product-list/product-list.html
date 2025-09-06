@@ -1,0 +1,49 @@
+<div class="container py-4">
+  <!-- Search & Sort -->
+  <div class="row mb-4 align-items-center">
+    <div class="col-md-6 mb-2 mb-md-0">
+      <input type="text" [(ngModel)]="searchTerm" (input)="onSearch()" placeholder="🔍 Search products..."
+        class="form-control shadow-sm" />
+    </div>
+    <div class="col-md-6 text-md-end">
+      <select [(ngModel)]="sortBy" (change)="onSortChange()" class="form-select w-auto d-inline-block shadow-sm">
+        <option value="title">Sort by Title</option>
+        <option value="price">Sort by Price</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Products Grid -->
+  <div class="row g-4">
+    <div *ngFor="let product of filteredProducts" class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm rounded-3">
+        <img [src]="getFullImageUrl(product.images)" alt="{{ product.title }}"
+          class="card-img-top img-fluid rounded-top" style="height: 220px; object-fit: cover;" />
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title fw-bold text-truncate" title="{{ product.title }}">
+            {{ product.title }}
+          </h5>
+          <p class="card-text text-muted small">
+            {{ product.description | slice:0:80 }}{{ product.description.length > 80 ? '...' : '' }}
+          </p>
+          <p class="text-success fw-bold mt-auto">
+            {{ product.price | currency:'USD' }}
+          </p>
+        </div>
+        <div class="card-footer bg-white border-0 d-flex gap-2">
+          <button (click)="addCart(product._id)"
+            class="btn btn-primary flex-fill d-flex align-items-center justify-content-center">
+            <i class="bi bi-cart-plus me-2"></i> Add to Cart
+          </button>
+
+          <a [routerLink]="['/product-detail', product._id]"
+            class="btn btn-outline-secondary flex-fill d-flex align-items-center justify-content-center">
+            <i class="bi bi-eye me-2"></i> View Details
+          </a>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

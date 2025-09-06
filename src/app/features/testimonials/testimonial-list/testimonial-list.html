@@ -1,0 +1,9 @@
+<div class="container my-4">
+  <h2 class="mb-4">Testimonials</h2>
+  <form [formGroup]="form" (ngSubmit)="addTestimonial()" class="mb-4">
+    <input formControlName="name" placeholder="Name" class="form-control mb-2" />
+    <input formControlName="role" placeholder="Role" class="form-control mb-2" />
+    <textarea formControlName="message" placeholder="Message" class="form-control mb-2"></textarea>
+    <button class="btn btn-primary" type="submit" [disabled]="form.invalid">Add Testimonial</button>
+  </form>
+</div>

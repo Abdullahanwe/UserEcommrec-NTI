@@ -1,0 +1,4 @@
+/* تأثير لطيف على الكارد */
+div:hover img {
+  filter: brightness(1.05);
+}

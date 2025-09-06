@@ -1,0 +1,21 @@
+<div class="container my-5" *ngIf="user">
+  <div class="card shadow-lg border-0 rounded-4 p-4">
+    <div class="d-flex align-items-center mb-3">
+      <div
+        class="rounded-circle bg-primary text-white d-flex justify-content-center align-items-center"
+        style="width: 60px; height: 60px; font-size: 1.5rem;"
+      >
+        {{ user.fullName?.charAt(0) || 'U' }}
+      </div>
+      <div class="ms-3">
+        <h4 class="mb-0">{{ user.fullName }}</h4>
+        <p class="text-muted mb-0">{{ user.email }}</p>
+      </div>
+    </div>
+
+    <hr />
+
+    <p><strong>📞 Phone:</strong> {{ user.phone }}</p>
+    <p><strong>👤 Gender:</strong> {{ user.gender }}</p>
+  </div>
+</div>

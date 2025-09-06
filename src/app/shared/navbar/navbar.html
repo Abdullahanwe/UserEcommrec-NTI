@@ -1,0 +1,47 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/">My E-Commerce</a>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/" routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/products" routerLinkActive="active">Products</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/category-list" routerLinkActive="active">Category</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/cart" routerLinkActive="active">Cart</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link"  routerLink="/checkout"
+            routerLinkActive="active">Order</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link"  routerLink="/testimonial-list"
+            routerLinkActive="active">testimonial</a>
+        </li>
+      </ul>
+
+      <!-- لو المستخدم داخل -->
+      <div *ngIf="isLoggedIn; else guestLinks" class="d-flex align-items-center gap-3">
+        <a class="text-white fw-semibold" routerLink="/profile">
+          👤 {{ user?.email }}
+        </a>
+        <button class="btn btn-outline-info btn-sm" (click)="logout()">Logout</button>
+      </div>
+
+      <!-- لو مفيش token -->
+      <ng-template #guestLinks>
+        <div class="d-flex gap-2">
+          <a class="btn btn-outline-light btn-sm" routerLink="/login">Login</a>
+          <a class="btn btn-info btn-sm text-white" routerLink="/signup">Signup</a>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</nav>

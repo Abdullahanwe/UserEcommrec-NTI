@@ -1,0 +1,57 @@
+<section class="bg-light p-4 rounded-4 my-3 w-75 mx-auto">
+  <h2>Resister</h2>
+
+  <form [formGroup]="signupForm" (ngSubmit)="handelForm()">
+   
+    <div class="mb-2">
+      <label for="name">Full Name : </label>
+      <input formControlName="fullName" type="text" name="fullName" id="fullName" class="form-control">
+      <div class="alert alert-danger" *ngIf="signupForm.get('fullName')?.errors && signupForm.get('fullName')?.touched ">
+        <p *ngIf="signupForm.get('fullName')?.getError('required')">fullName is Require</p>
+        <p *ngIf="signupForm.get('fullName')?.getError('minlength')">fullName MinLength 2</p>
+        <p *ngIf="signupForm.get('fullName')?.getError('maxlength')">fullName MaxLength 20</p>
+      </div>
+    </div>
+    <div class="mb-2">
+      <label for="email">email : </label>
+      <input formControlName="email" type="email" email="" id="email" class="form-control">
+      <div class="alert alert-danger" *ngIf="signupForm.get('email')?.errors && signupForm.get('email')?.touched ">
+        <p *ngIf="signupForm.get('email')?.getError('required')">Email is Require</p>
+        <p *ngIf="signupForm.get('email')?.getError('minlength')">Email in Valid</p>
+      </div>
+    </div>
+    <div class="mb-2">
+      <label for="password">password : </label>
+      <input formControlName="password" type="password" password="" id="password" class="form-control">
+      <div class="alert alert-danger"
+        *ngIf="signupForm.get('password')?.errors && signupForm.get('password')?.touched ">
+        <p *ngIf="signupForm.get('password')?.getError('required')">Password is Require</p>
+        <p *ngIf="signupForm.get('password')?.getError('pattern')">Password must start with uppercase then from 6 to 20
+        </p>
+      </div>
+    </div>
+    <div class="mb-2">
+      <label for="confirmPassword">confirmPassword :</label>
+      <input formControlName="confirmPassword" type="password" id="confirmPassword" class="form-control">
+      <div class="alert alert-danger"
+        *ngIf="signupForm.get('confirmPassword')?.errors && signupForm.get('confirmPassword')?.touched ">
+        <p *ngIf="signupForm.get('confirmPassword')?.getError('required')">confirmPassword is Require</p>
+        <p *ngIf="signupForm.get('confirmPassword')?.getError('pattern')">confirmPassword must start with uppercase then
+          from 6 to 20</p>
+      </div>
+    </div>
+    <div class="mb-2">
+      <label for="phone">Phone : </label>
+      <input formControlName="phone" type="tel" id="phone" class="form-control">
+      <div class="alert alert-danger"
+        *ngIf="signupForm.get('phone')?.errors && signupForm.get('phone')?.touched ">
+        <p *ngIf="signupForm.get('phone')?.getError('required')">phone is Require</p>
+        <p *ngIf="signupForm.get('phone')?.getError('pattern')">accept only egypt phone number</p>
+      </div>
+    </div>
+
+    <button [disabled]="signupForm.invalid" routerLink="/login" class="btn btn-success ms-auto d-block" >
+      <i *ngIf="isLoading" class="fas fa-spinner fa-spin"></i>
+      Resister</button>
+  </form>
+</section>
